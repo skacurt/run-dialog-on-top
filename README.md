@@ -37,16 +37,6 @@ Because it uses an event hook instead of polling, it has practically no CPU over
 
 To start it automatically with Windows, put a shortcut to the script in your Startup folder (press Win+R, type `shell:startup`, and press Enter).
 
-## Task Manager's "Create new task" dialog
-
-Task Manager's "Create new task" dialog has the same problem. To handle it too, uncomment this line in the script (same line in both versions):
-
-```
-allowed["taskmgr.exe"] := true
-```
-
-Task Manager normally runs elevated. If the dialog is not brought to the front, try running the script as administrator.
-
 ## Customization
 
 The processes to handle are listed in the `allowed` map near the top of the script. Add any other process name whose dialog should be brought to the front, as long as it is a `#32770` dialog containing a `ComboBox1`.
